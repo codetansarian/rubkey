@@ -1,0 +1,91 @@
+Rubkey License
+
+Copyright (c) 2026 Codetansarian
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, for any purpose, including commercial and non-commercial purposes, subject to the following conditions:
+
+1. Attribution
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+The original developer's name, Codetansarian, must be retained in all redistributed copies of the Software.
+
+2. Modification Disclosure
+
+Any modifications made to the original source code must be clearly documented and identified as modifications. Modified versions must not be presented as the original, unmodified Software.
+
+There is no obligation to publish, disclose, or share modified source code.
+
+3. Commercial and Non-Commercial Use
+
+The Software may be freely used, modified, incorporated into other projects, distributed, sublicensed, and sold for both commercial and non-commercial purposes.
+
+Users may sell the original Software, modified versions, or products and services incorporating the Software without paying royalties or additional fees to the original developer.
+
+4. License Compliance
+
+Failure to comply with any term or condition of this license constitutes a violation of this license.
+
+All permissions granted under this license are conditional upon compliance with its terms and conditions.
+
+Upon violation, the permissions granted under this license shall terminate to the extent permitted by applicable law.
+
+5. Additional Permissions and Exceptions
+
+Any additional permission, exception, or authorization granted by the original developer or copyright holder, Codetansarian, beyond the rights expressly granted under this license, must be provided through prior explicit written authorization.
+
+This section applies only to additional permissions granted by the original developer or copyright holder and does not restrict, exclude, or limit any independent rights or permissions available under applicable law.
+
+6. Perpetual License
+
+The rights and permissions granted under this license to users, developers, and contributors are perpetual, worldwide, non-exclusive, and royalty-free, and do not require annual renewal.
+
+These rights remain valid indefinitely, provided that the recipient complies with all terms and conditions of this license and applicable law.
+
+The perpetual nature of this license does not prevent termination of permissions in the event of a violation as described in Section 4.
+
+7. Definition of Contributor
+
+For the purposes of this license, a "Contributor" means any individual or legal entity that intentionally submits a contribution to the Software for inclusion in the project.
+
+Contributions may include, but are not limited to:
+
+- Source code modifications.
+- Bug fixes and improvements.
+- Documentation and written materials.
+- Tests and test cases.
+- Build scripts, configuration files, and other project-related materials.
+
+A contribution is considered submitted when it is intentionally provided to the project owner or its authorized maintainers for inclusion in the Software.
+
+Submitting a contribution does not automatically transfer ownership of that contribution to the original developer or copyright holder.
+
+8. Contribution Licensing
+
+Unless explicitly agreed otherwise in writing by the original copyright holder, Codetansarian, any contribution intentionally submitted for inclusion in the Software shall be provided under the terms and conditions of this Rubkey License.
+
+By submitting a contribution, the Contributor acknowledges and agrees that the contribution may be used, modified, reproduced, distributed, sublicensed, and commercially exploited under this license.
+
+Each Contributor retains ownership of their original contributions and grants the rights expressly provided under this license.
+
+No separate agreement or transfer of copyright ownership is implied by submitting a contribution.
+
+9. Patent Grant
+
+The original copyright holder, Codetansarian, and each Contributor hereby grant a perpetual, worldwide, non-exclusive, royalty-free patent license to make, use, offer to sell, sell, import, and otherwise transfer the Software.
+
+This patent license applies only to patent claims that the respective grantor owns or controls, or has the legal authority to license, and that are necessarily infringed by:
+
+(a) The Software as originally distributed by Codetansarian or the respective Contributor's submitted contribution in its unmodified form; or
+
+(b) The combination of the respective contribution with the specific version of the Software to which that contribution was submitted.
+
+No patent rights are granted under this section for patent claims owned or controlled by third parties unless the respective grantor has the legal authority to grant such rights.
+
+The patent license granted under this section is irrevocable, except that if any recipient initiates patent litigation against Codetansarian or any Contributor, alleging that the Software or a contribution incorporated into it constitutes direct or contributory patent infringement, any patent licenses granted to that recipient under this section shall terminate as of the date such litigation is filed, to the extent permitted by applicable law.
+
+10. Disclaimer of Warranty
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+
+IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.

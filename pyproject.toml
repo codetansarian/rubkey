@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rubkey"
+version = "1.0.1"
+description = "Modular and fully asynchronous library for the Rubika Bot API"
+readme = "README.md"
+license = { text = "Rubkey License" }
+authors = [{ name = "Codetansarian", email = "codetansarian@gmail.com" }]
+requires-python = ">=3.8"
+dependencies = [
+    "aiohttp>=3.8.0",
+]
+keywords = ["rubika", "botapi", "bot", "async", "rubkey"]
+classifiers = [
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Topic :: Communications :: Chat",
+]
+
+[project.urls]
+Homepage = "https://github.com/codetansarian/rubkey"
+Repository = "https://github.com/codetansarian/rubkey"
+Issues = "https://github.com/codetansarian/rubkey/issues"
+
+[tool.setuptools]
+packages = ["rubkey"]
