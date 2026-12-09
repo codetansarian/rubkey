@@ -14,6 +14,7 @@ class OffsetEngine:
         self.key = key or "default"
         self._lock = threading.RLock()
         self._conn = None
+        self._cache = None
         self._open()
 
     def _open(self):
@@ -29,15 +30,18 @@ class OffsetEngine:
 
     def load(self):
         with self._lock:
+            if self._cache is not None:
+                return self._cache
             if self._conn is None:
                 self._open()
             row = self._conn.execute(
                 "SELECT offset_id, drained FROM offsets WHERE key = ?", (self.key,)
             ).fetchone()
             if row is None:
-                return None, False
-            value = self._clean(row[0])
-            return value, bool(row[1])
+                self._cache = (None, False)
+            else:
+                self._cache = (self._clean(row[0]), bool(row[1]))
+            return self._cache
 
     @staticmethod
     def _clean(value):
@@ -47,6 +51,15 @@ class OffsetEngine:
         if not value or value in ("0", "None"):
             return None
         return value
+
+    def _sync_cache(self):
+        row = self._conn.execute(
+            "SELECT offset_id, drained FROM offsets WHERE key = ?", (self.key,)
+        ).fetchone()
+        if row is None:
+            self._cache = (None, False)
+        else:
+            self._cache = (self._clean(row[0]), bool(row[1]))
 
     def save(self, offset_id, drained=None):
         with self._lock:
@@ -65,20 +78,19 @@ class OffsetEngine:
                     (self.key, value, int(drained)),
                 )
             self._conn.commit()
+            self._sync_cache()
 
     def mark_drained(self):
         with self._lock:
             if self._conn is None:
                 self._open()
-            row = self._conn.execute(
-                "SELECT offset_id FROM offsets WHERE key = ?", (self.key,)
-            ).fetchone()
-            current = self._clean(row[0]) if row else None
+            current, _ = self.load()
             self._conn.execute(
                 "INSERT OR REPLACE INTO offsets (key, offset_id, drained) VALUES (?, ?, 1)",
                 (self.key, current or ""),
             )
             self._conn.commit()
+            self._sync_cache()
 
     def token_key(self, token):
         return hashlib.sha256(token.encode()).hexdigest()[:16]
@@ -89,6 +101,7 @@ class OffsetEngine:
                 self._open()
             self._conn.execute("DELETE FROM offsets WHERE key = ?", (self.key,))
             self._conn.commit()
+            self._cache = (None, False)
 
     def close(self):
         with self._lock:

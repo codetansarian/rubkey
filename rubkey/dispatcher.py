@@ -93,25 +93,30 @@ class Dispatcher:
                 await self.bot.close()
 
     async def _drain_backlog(self):
-        next_offset = None
-        for _ in range(100):
+        total = 0
+        previous_offset = None
+        while True:
             updates, next_offset = await self.bot.get_updates(limit=100)
             if not updates or not next_offset:
                 break
-        if next_offset:
+            if next_offset == previous_offset:
+                break
+            total += len(updates)
             self.bot.offset.save(next_offset, drained=True)
-        else:
-            self.bot.offset.mark_drained()
+            previous_offset = next_offset
+        self.bot.offset.mark_drained()
+        if total:
+            console.info(f"drained {total} update(s) from backlog")
 
     async def _run_startup(self):
-        for _, func in self.router.startup_handlers:
+        for _, func in self.router.handlers_for("startup_handlers"):
             try:
                 await self._maybe_await(func(self.bot))
             except Exception as e:
                 console.handler_error("startup", e)
 
     async def _run_shutdown(self):
-        for _, func in self.router.shutdown_handlers:
+        for _, func in self.router.handlers_for("shutdown_handlers"):
             try:
                 await self._maybe_await(func(self.bot))
             except Exception as e:
@@ -186,7 +191,7 @@ class Dispatcher:
         return repr(update.raw)[:80]
 
     async def _dispatch_update(self, update):
-        for filter_func, func in self.router.update_handlers:
+        for filter_func, func in self.router.handlers_for("update_handlers"):
             if await self._filter_ok(filter_func, update):
                 try:
                     await self._maybe_await(func(update))
@@ -197,10 +202,11 @@ class Dispatcher:
         msg = update.message
         if msg is None:
             return
-        for filter_func, func in self.router.message_handlers:
+        for filter_func, func in self.router.handlers_for("message_handlers"):
             if await self._filter_ok(filter_func, update):
-                await self._run_chat_ordered(update.chat_id, func, msg)
-                return
+                stop = await self._run_chat_ordered(update.chat_id, func, msg)
+                if stop:
+                    return
 
     async def _run_chat_ordered(self, chat_id, func, msg):
         lock = self._chat_locks.setdefault(chat_id, asyncio.Lock())
@@ -208,12 +214,13 @@ class Dispatcher:
             try:
                 await self._maybe_await(func(msg))
             except StopHandler:
-                return
+                return True
             except Exception as e:
                 console.handler_error(msg.raw, e)
+        return False
 
     async def _dispatch_inline(self, inline):
-        for filter_func, func in self.router.inline_handlers:
+        for filter_func, func in self.router.handlers_for("inline_handlers"):
             if await self._filter_ok(filter_func, inline):
                 try:
                     await self._maybe_await(func(inline))
@@ -221,7 +228,6 @@ class Dispatcher:
                     return
                 except Exception as e:
                     console.handler_error(inline.raw, e)
-                    return
 
     async def _filter_ok(self, filter_func, obj):
         if filter_func is None:

@@ -31,7 +31,7 @@ from .types import (
     Update,
 )
 
-__version__ = "1.0.1"
+__version__ = "1.0.2"
 __author__ = "Codetansarian"
 __docs__ = "https://github.com/codetansarian/rubkey"
 __license__ = "Rubkey License"

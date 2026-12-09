@@ -1,4 +1,4 @@
-from .errors import HandlerError, StopHandler
+from .errors import HandlerError
 
 
 class Router:
@@ -9,16 +9,33 @@ class Router:
         self.inline_handlers = []
         self.startup_handlers = []
         self.shutdown_handlers = []
+        self._children = []
+        self._included = set()
 
     def include_router(self, router):
         if not isinstance(router, Router):
             raise HandlerError("include_router expects a Router instance")
-        self.message_handlers.extend(router.message_handlers)
-        self.update_handlers.extend(router.update_handlers)
-        self.inline_handlers.extend(router.inline_handlers)
-        self.startup_handlers.extend(router.startup_handlers)
-        self.shutdown_handlers.extend(router.shutdown_handlers)
+        if router is self:
+            raise HandlerError("a router cannot include itself")
+        if id(router) in self._included:
+            return self
+        self._included.add(id(router))
+        self._children.append(router)
         return self
+
+    def _walk(self, seen=None):
+        if seen is None:
+            seen = set()
+        if id(self) in seen:
+            return
+        seen.add(id(self))
+        yield self
+        for child in self._children:
+            yield from child._walk(seen)
+
+    def handlers_for(self, kind):
+        for router in self._walk():
+            yield from getattr(router, kind)
 
     def on_message(self, filter_func=None):
         def decorator(func):
