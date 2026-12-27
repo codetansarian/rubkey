@@ -237,6 +237,22 @@ print(chat.chat_type, chat.title)
 | chat_id | string |
 | user_id | string |
 
+```python
+info = await bot.request("getChatMember", {"chat_id": chat_id, "user_id": user_id})
+```
+
+### check_join
+
+Checks whether a user is a member of a group or channel. Accepts both a GUID
+(c0..., g0...) and an @username, and returns True for regular members,
+admins and the creator. Bot API errors are swallowed, so a non member simply
+returns False instead of raising.
+
+Param Type Notes
+chat_id string channel/group GUID or @username
+user_id string user guid
+
+
 ## Member management
 
 ### ban_chat_member / unban_chat_member

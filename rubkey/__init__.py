@@ -1,5 +1,5 @@
 from . import errors, filters
-from .client import API_BASE, FILE_TYPES, Bot
+from .client import apiBase, fileTypes, Bot
 from .errors import (
     APIError,
     AuthError,
@@ -31,7 +31,7 @@ from .types import (
     Update,
 )
 
-__version__ = "1.1.0"
+__version__ = "1.1.1"
 __author__ = "Codetansarian"
 __docs__ = "https://github.com/codetansarian/rubkey"
 __license__ = "Rubkey License"
@@ -68,8 +68,8 @@ __all__ = [
     "InvalidInput",
     "HandlerError",
     "StopHandler",
-    "API_BASE",
-    "FILE_TYPES",
+    "apiBase",
+    "fileTypes",
     "__version__",
     "__author__",
     "__docs__",

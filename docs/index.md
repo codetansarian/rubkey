@@ -15,9 +15,12 @@ RubKey talks only to `https://botapi.rubika.ir/v3`.
 | --- | --- |
 | Full async/await | aiohttp based client with connection pooling and retries |
 | Complete Bot API | every documented method: messages, polls, keypads, files, admins, commands, endpoints |
+| Chat helpers | `check_join`, `get_chat`, `ban_chat_member`, `unban_chat_member` and more |
 | Offset engine | persistent sqlite offset storage, drain on first run, dedup, exponential backoff |
 | Modular routers | split any bot into modules and include them in any order |
 | Filters | composable with `&`, `|`, `~` and a `filters.custom` escape hatch |
+| Chat-type shortcuts | `on_private_message()`, `on_group_message()`, `on_channel_message()` without importing filters |
+| Command prefixes | `bot.command("name")` uses `/`, `bot.command("name", prefix=False)` works without `/` |
 | Builders | Keypad, Row, Button, Metadata with pythonic helpers |
 | Error reporter | every Bot API error is printed to the terminal with method, status and detail |
 | Friendly objects | Message, Update, InlineMessage with `.reply()`, `.delete()`, `.bot` and more |
@@ -28,7 +31,7 @@ RubKey talks only to `https://botapi.rubika.ir/v3`.
 pip install rubkey
 ```
 
-python 3.8+ is required. aiohttp is installed automatically.
+python 3.8+ is required. 
 
 ## Your first bot
 
@@ -49,7 +52,8 @@ bot.run()
 On start the terminal shows:
 
 ```
-Documentation : https://github.com/codetansarian/rubkey
+Documentation & Source Code:
+https://github.com/codetansarian/rubkey
 Please wait...
 RubKey bot run...
 ```

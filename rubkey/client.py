@@ -9,11 +9,11 @@ from .metadata import Metadata
 from .offset import OffsetEngine
 from .types import BotCommand, BotInfo, Chat
 
-API_BASE = "https://botapi.rubika.ir/v3"
+apiBase = "https://botapi.rubika.ir/v3"
 
-FILE_TYPES = ("File", "Image", "Voice", "Video", "Music", "Gif")
+fileTypes = ("File", "Image", "Voice", "Video", "Music", "Gif")
 
-DEFAULT_NAMES = {
+defaultNames = {
     "Voice": "voice.ogg",
     "Music": "music.mp3",
     "Image": "image.jpg",
@@ -22,7 +22,7 @@ DEFAULT_NAMES = {
     "File": "file.bin",
 }
 
-ENDPOINT_TYPES = (
+endpointTypes = (
     "ReceiveUpdate",
     "ReceiveInlineMessage",
     "ReceiveQuery",
@@ -84,15 +84,15 @@ def _normalize_file_type(file_type):
         ft = "Image"
     if ft == "Document":
         ft = "File"
-    if ft not in FILE_TYPES:
-        raise InvalidInput(f"file_type must be one of {FILE_TYPES}")
+    if ft not in fileTypes:
+        raise InvalidInput(f"file_type must be one of {fileTypes}")
     return ft
 
 
 def _file_name_for(path_or_name, file_type):
     name = os.path.basename(path_or_name or "")
     if not name:
-        name = DEFAULT_NAMES.get(file_type, "file.bin")
+        name = defaultNames.get(file_type, "file.bin")
     return name
 
 
@@ -102,7 +102,7 @@ class Bot:
             invalid_token()
             raise InvalidToken("token is empty")
         self.token = token.strip()
-        self.base_url = f"{API_BASE}/{self.token}"
+        self.base_url = f"{apiBase}/{self.token}"
         self.http = AsyncHTTP(timeout=timeout, retries=retries)
         self.uploader = AsyncHTTP(timeout=300, retries=retries)
         self.offset = OffsetEngine(offset_file, key=hashlib.sha256(self.token.encode()).hexdigest()[:16])
@@ -118,8 +118,23 @@ class Bot:
     def on_message(self, filter_func=None):
         return self.dispatcher.on_message(filter_func)
 
-    def command(self, name, prefix="/"):
-        return self.dispatcher.command(name, prefix)
+    def command(self, name, prefix=True):
+        if prefix:
+            return self.dispatcher.command(name)
+        from . import filters
+        return self.dispatcher.on_message(filters.text(name))
+
+    def on_private_message(self):
+        from . import filters
+        return self.dispatcher.on_message(filters.private)
+
+    def on_group_message(self):
+        from . import filters
+        return self.dispatcher.on_message(filters.group)
+
+    def on_channel_message(self):
+        from . import filters
+        return self.dispatcher.on_message(filters.channel)
 
     def on_update(self, filter_func=None):
         return self.dispatcher.on_update(filter_func)
@@ -333,8 +348,8 @@ class Bot:
         return await self.request("setCommands", {"bot_commands": commands})
 
     async def update_bot_endpoints(self, url, endpoint_type="ReceiveUpdate"):
-        if endpoint_type not in ENDPOINT_TYPES:
-            raise InvalidInput(f"endpoint_type must be one of {ENDPOINT_TYPES}")
+        if endpoint_type not in endpointTypes:
+            raise InvalidInput(f"endpoint_type must be one of {endpointTypes}")
         return await self.request("updateBotEndpoints", {"url": url, "type": endpoint_type})
 
     async def get_chat(self, chat_id):
@@ -343,6 +358,19 @@ class Bot:
 
     async def get_chat_member(self, chat_id, user_id):
         return await self.request("getChatMember", {"chat_id": str(chat_id), "user_id": user_id})
+
+    async def check_join(self, chat_id, user_id):
+        try:
+            result = await self.http.post_json(
+                f"{self.base_url}/getChatMember",
+                {"chat_id": str(chat_id), "user_id": str(user_id)},
+            )
+        except Exception:
+            return False
+        if result.get("status") != "OK":
+            return False
+        member = (result.get("data") or {}).get("chat_member") or {}
+        return member.get("status") in ("Member", "Admin", "Creator")
 
     async def ban_chat_member(self, chat_id, user_id):
         return await self.request("banChatMember", {"chat_id": str(chat_id), "user_id": user_id})

@@ -1,26 +1,88 @@
-Rubkey License
+Rubkey License 2.0
 
 Copyright (c) 2026 Codetansarian
 
-Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, for any purpose, including commercial and non-commercial purposes, subject to the following conditions:
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to use, copy, modify, merge, publish, distribute, sublicense, and otherwise utilize the Software, subject to the terms and conditions of this license.
+
+The Software may be used for personal, educational, research, and commercial purposes, including incorporation into commercial products and services, subject to the restrictions and permissions established below.
 
 1. Attribution
 
 The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
 
-The original developer's name, Codetansarian, must be retained in all redistributed copies of the Software.
+The original developer's name, Codetansarian, must be retained in all redistributed copies and derivative versions of the Software.
+
+Users must not remove, alter, or obscure copyright notices or attribution information identifying the original developer.
+
+The required attribution does not imply that Codetansarian endorses, maintains, or is responsible for independently modified versions created by users or third parties.
 
 2. Modification Disclosure
 
-Any modifications made to the original source code must be clearly documented and identified as modifications. Modified versions must not be presented as the original, unmodified Software.
+Any modifications made to the original source code must be clearly documented and identified as modifications when the modified Software is distributed.
+
+Modified versions must not be presented as the original, unmodified Software or as official releases of Codetansarian unless explicitly authorized.
 
 There is no obligation to publish, disclose, or share modified source code.
 
+Users may maintain private modifications and use them in their own personal or commercial projects, provided that all applicable terms and conditions of this license are respected.
+
 3. Commercial and Non-Commercial Use
 
-The Software may be freely used, modified, incorporated into other projects, distributed, sublicensed, and sold for both commercial and non-commercial purposes.
+The Software may be used, modified, incorporated into other projects, distributed, sublicensed, and commercially exploited for both commercial and non-commercial purposes, subject to the following conditions.
 
-Users may sell the original Software, modified versions, or products and services incorporating the Software without paying royalties or additional fees to the original developer.
+3.1 Rights of the Original Copyright Holder
+
+Codetansarian, as the original copyright holder, retains unrestricted rights to use, modify, reproduce, publish, distribute, sublicense, sell, commercially exploit, and otherwise utilize the original Software and any modified or derivative versions thereof.
+
+Codetansarian is not subject to the restrictions imposed on ordinary users and third parties under this section.
+
+Codetansarian may sell the original Software, official modified versions, derivative versions, and any products or services incorporating the Software without limitation under this license.
+
+3.2 Restrictions on Users and Third Parties
+
+Users and third parties are permitted to use, modify, reproduce, and distribute the Software, including their own modified and derivative versions.
+
+However, users and third parties are strictly prohibited from:
+
+- Selling or commercially licensing the original, unmodified Software as a standalone product.
+- Selling or commercially licensing official modified versions of the Software created, maintained, or released by Codetansarian as standalone products.
+- Charging fees specifically for obtaining, downloading, accessing, or licensing the original Software or official modified versions.
+- Claiming ownership of the original Software or presenting themselves as its original developers.
+- Removing or altering the required copyright notices and attribution information.
+
+These restrictions do not apply to Codetansarian or any party explicitly authorized in writing by Codetansarian.
+
+3.3 Sale of User-Modified Versions
+
+Users and third parties are expressly permitted to sell, commercially distribute, sublicense, and otherwise monetize their own independently modified or derivative versions of the Software.
+
+This permission is subject to the following conditions:
+
+- The modifications must be independently created by the respective user or third party.
+- The modified versions must be clearly identified as modified versions.
+- The modified versions must not be presented as official releases or products of Codetansarian.
+- All attribution and copyright requirements of this license must be respected.
+- The original developer's name, Codetansarian, must be retained.
+- The sale or distribution must not violate the ownership rights of Codetansarian or other rights holders.
+
+For clarity, users may commercially sell their own modified versions but may not sell the original Software or official modified versions of Codetansarian as standalone products.
+
+3.4 Commercial Products and Services
+
+Users and third parties may freely incorporate the Software into commercial applications, bots, platforms, products, and services.
+
+They may:
+
+- Sell applications and products built using the Software.
+- Offer paid services that depend on the Software.
+- Charge subscription fees for their products and services.
+- Offer paid access to functionality provided by their products.
+- Maintain private commercial modifications.
+- Distribute their own modified versions under the conditions established in this license.
+
+No royalties or additional fees are payable to Codetansarian for permitted commercial use.
+
+The restrictions in this section apply to the sale of the Software itself and official modified versions as standalone software products, not to independent products and services built using the Software.
 
 4. License Compliance
 
@@ -30,9 +92,25 @@ All permissions granted under this license are conditional upon compliance with 
 
 Upon violation, the permissions granted under this license shall terminate to the extent permitted by applicable law.
 
+Termination of permissions does not automatically transfer ownership of any independently owned materials or intellectual property belonging to the recipient.
+
+Any reinstatement or additional authorization must be provided through explicit written authorization by the original copyright holder, where legally permitted.
+
+Nothing in this section limits any rights or remedies available under applicable law.
+
 5. Additional Permissions and Exceptions
 
 Any additional permission, exception, or authorization granted by the original developer or copyright holder, Codetansarian, beyond the rights expressly granted under this license, must be provided through prior explicit written authorization.
+
+This includes, but is not limited to:
+
+- Permission to sell or commercially license the original Software as a standalone product.
+- Permission to sell or commercially license official modified versions of the Software.
+- Permission to distribute the Software under alternative licensing terms.
+- Permission to remove or modify attribution requirements.
+- Permission to use the Software beyond the restrictions expressly established in this license.
+
+Codetansarian retains the exclusive authority, as the original copyright holder, to grant such additional permissions concerning rights owned or controlled by Codetansarian.
 
 This section applies only to additional permissions granted by the original developer or copyright holder and does not restrict, exclude, or limit any independent rights or permissions available under applicable law.
 
@@ -44,6 +122,10 @@ These rights remain valid indefinitely, provided that the recipient complies wit
 
 The perpetual nature of this license does not prevent termination of permissions in the event of a violation as described in Section 4.
 
+Nothing in this section grants users ownership of the original Software or removes the restrictions concerning the sale of the original Software and official modified versions.
+
+Codetansarian retains all rights expressly reserved under this license.
+
 7. Definition of Contributor
 
 For the purposes of this license, a "Contributor" means any individual or legal entity that intentionally submits a contribution to the Software for inclusion in the project.
@@ -54,21 +136,44 @@ Contributions may include, but are not limited to:
 - Bug fixes and improvements.
 - Documentation and written materials.
 - Tests and test cases.
-- Build scripts, configuration files, and other project-related materials.
+- Build scripts and configuration files.
+- Other project-related materials.
 
 A contribution is considered submitted when it is intentionally provided to the project owner or its authorized maintainers for inclusion in the Software.
 
-Submitting a contribution does not automatically transfer ownership of that contribution to the original developer or copyright holder.
+A contribution becomes an accepted contribution when it is explicitly approved or merged into the official project by the project owner or its authorized maintainers.
 
-8. Contribution Licensing
+Contributions that are not accepted or incorporated into the official project are not automatically subject to the ownership transfer provisions of Section 8.
 
-Unless explicitly agreed otherwise in writing by the original copyright holder, Codetansarian, any contribution intentionally submitted for inclusion in the Software shall be provided under the terms and conditions of this Rubkey License.
+8. Contribution Ownership and Intellectual Property Assignment
 
-By submitting a contribution, the Contributor acknowledges and agrees that the contribution may be used, modified, reproduced, distributed, sublicensed, and commercially exploited under this license.
+Unless explicitly agreed otherwise in a separate written agreement, all original contributions intentionally submitted for inclusion in the Software and subsequently accepted by the project owner shall become the exclusive intellectual property of Codetansarian, to the fullest extent permitted by applicable law.
 
-Each Contributor retains ownership of their original contributions and grants the rights expressly provided under this license.
+By submitting a contribution for inclusion in the project, the Contributor expressly agrees that, upon acceptance of that contribution:
 
-No separate agreement or transfer of copyright ownership is implied by submitting a contribution.
+1. All transferable copyright and intellectual property ownership rights in the accepted contribution shall be assigned and transferred to Codetansarian.
+
+2. Codetansarian shall become the owner of the accepted contribution and shall have the exclusive right to use, reproduce, modify, adapt, merge, publish, distribute, sublicense, commercialize, and otherwise exploit the contribution.
+
+3. Codetansarian may incorporate the contribution into the Software, future versions, derivative works, and other projects.
+
+4. Codetansarian may modify, remove, replace, or discontinue the contribution without requiring further permission from the Contributor.
+
+5. The Contributor shall not retain independent ownership or claim exclusive intellectual property rights over the accepted contribution after the transfer becomes effective, except for rights that cannot legally be transferred or waived.
+
+6. The Contributor shall not independently redistribute or commercially exploit the accepted contribution as their own independently owned work, except where expressly authorized in writing by Codetansarian or otherwise permitted by applicable law.
+
+The Contributor agrees to execute any additional documents reasonably necessary to confirm or formalize the transfer of ownership.
+
+The Contributor represents that they have the legal authority to submit and transfer the rights in the contribution and that the contribution does not knowingly infringe the rights of third parties.
+
+Pre-existing materials, third-party components, and materials not owned or legally transferable by the Contributor are excluded from this ownership transfer. Their use remains subject to their respective licenses and applicable agreements.
+
+To the extent permitted by applicable law, the Contributor agrees not to assert or enforce moral rights in a manner that would prevent the project owner from exercising the rights granted under this section.
+
+Submission of a contribution does not transfer ownership of the Contributor's unrelated projects, independent software, or materials that were not submitted and accepted for inclusion in the Software.
+
+A separate written agreement may establish different contribution ownership terms.
 
 9. Patent Grant
 
@@ -82,6 +187,8 @@ This patent license applies only to patent claims that the respective grantor ow
 
 No patent rights are granted under this section for patent claims owned or controlled by third parties unless the respective grantor has the legal authority to grant such rights.
 
+For accepted contributions whose transferable patent rights have been assigned to Codetansarian under Section 8, Codetansarian shall hold and control those assigned rights.
+
 The patent license granted under this section is irrevocable, except that if any recipient initiates patent litigation against Codetansarian or any Contributor, alleging that the Software or a contribution incorporated into it constitutes direct or contributory patent infringement, any patent licenses granted to that recipient under this section shall terminate as of the date such litigation is filed, to the extent permitted by applicable law.
 
 10. Disclaimer of Warranty
@@ -89,3 +196,9 @@ The patent license granted under this section is irrevocable, except that if any
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
 
 IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+---
+
+Copyright (c) 2026 Codetansarian
+
+All rights reserved subject to the permissions and restrictions expressly granted under this license.

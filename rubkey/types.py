@@ -292,12 +292,12 @@ class Event(RubikObject):
 
 
 class Update(RubikObject):
-    NEW_MESSAGE = "NewMessage"
-    UPDATED_MESSAGE = "UpdatedMessage"
-    REMOVED_MESSAGE = "RemovedMessage"
+    newMessage = "NewMessage"
+    updatedMessage = "UpdatedMessage"
+    removedMessage = "RemovedMessage"
     STARTED_BOT = "StartedBot"
-    STOPPED_BOT = "StoppedBot"
-    EVENT_DATA = "EventData"
+    stoppedBot = "StoppedBot"
+    eventData = "EventData"
 
     def __init__(self, raw=None, bot=None):
         super().__init__(raw)
@@ -345,22 +345,22 @@ class Update(RubikObject):
         return self.new_message or self.updated_message
 
     def is_new_message(self):
-        return self.type == self.NEW_MESSAGE
+        return self.type == self.newMessage
 
     def is_updated_message(self):
-        return self.type == self.UPDATED_MESSAGE
+        return self.type == self.updatedMessage
 
     def is_removed_message(self):
-        return self.type == self.REMOVED_MESSAGE
+        return self.type == self.removedMessage
 
     def is_started_bot(self):
         return self.type == self.STARTED_BOT
 
     def is_stopped_bot(self):
-        return self.type == self.STOPPED_BOT
+        return self.type == self.stoppedBot
 
     def is_event(self):
-        return self.type == self.EVENT_DATA
+        return self.type == self.eventData
 
 
 class InlineMessage(RubikObject):

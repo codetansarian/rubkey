@@ -94,14 +94,15 @@ class Dispatcher:
 
     async def _drain_backlog(self):
         total = 0
-        previous_offset = None
+        next_offset = None
         while True:
-            updates, next_offset = await self.bot.get_updates(limit=100)
-            if not updates or not next_offset:
+            updates, new_offset = await self.bot.get_updates(offset_id=next_offset, limit=100)
+            if not updates or not new_offset:
                 break
-            if next_offset == previous_offset:
+            if new_offset == next_offset:
                 break
             total += len(updates)
+            next_offset = new_offset
             self.bot.offset.save(next_offset, drained=True)
             previous_offset = next_offset
         self.bot.offset.mark_drained()

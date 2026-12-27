@@ -16,6 +16,7 @@ async def ban(message):
 | `filters.text("hi")` | exact text, `exact=False` for substring |
 | `filters.contains("price")` | substring match |
 | `filters.command("start")` | `/start`, prefix configurable with `prefix=` |
+| `filters.text("start")` | exact text `start` without the `/` |
 | `filters.starts_with("/app")` | text starting with a prefix |
 | `filters.regex(r"\d+")` | regex on the text |
 | `filters.private` | private chat |

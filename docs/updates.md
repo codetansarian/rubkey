@@ -24,6 +24,7 @@ bot = Bot("TOKEN", offset_file="/path/state.db")
 ```
 
 - the offset lives in sqlite (table `offsets`, keyed by a hash of your token)
+- the current offset is also cached in memory so the hot polling loop never hits the disk
 - after every successful batch the cursor is committed to disk
 - a crash, a `ctrl+c` or a deploy restarts exactly where the bot left off
 - on the very first run the bot drains the backlog once and starts from "now",

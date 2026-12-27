@@ -6,6 +6,10 @@
 | --- | --- | --- |
 | `@bot.on_message()` | `message` | text, media, polls, chat keypad presses |
 | `@bot.command("name")` | `message` | `/name` commands in private and group chats |
+| `@bot.command("name", prefix=False)` | `message` | commands without the `/` prefix |
+| `@bot.on_private_message()` | `message` | private chats only, no filters import needed |
+| `@bot.on_group_message()` | `message` | group chats only, no filters import needed |
+| `@bot.on_channel_message()` | `message` | channel chats only, no filters import needed |
 | `@bot.on_update()` | `update` | edits, deletions, started/stopped, events |
 | `@bot.on_inline()` / `@bot.on_button("id")` | `inline` | inline keypad clicks |
 | `@bot.on_startup` | `bot` | warm up caches, load state |
@@ -18,6 +22,14 @@ detects them automatically.
 @bot.on_message()
 async def greet(message):
     await message.reply(f"hi {message.sender_id}")
+
+@bot.on_private_message()
+async def private_only(message):
+    await message.reply("this is a private chat")
+
+@bot.command("ping", prefix=False)
+async def ping(message):
+    await message.reply("pong without slash")
 
 @bot.on_update(filters.removed_message)
 async def deleted(update):

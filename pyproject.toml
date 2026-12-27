@@ -4,10 +4,10 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "rubkey"
-version = "1.1.0"
+version = "1.1.1"
 description = "Modular and fully asynchronous library for the Rubika Bot API"
 readme = "README.md"
-license = { text = "Rubkey License" }
+license = { text = "Rubkey License 2.0" }
 authors = [{ name = "Codetansarian", email = "codetansarian@gmail.com" }]
 requires-python = ">=3.8"
 dependencies = [

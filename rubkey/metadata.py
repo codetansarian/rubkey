@@ -1,6 +1,6 @@
 from .errors import InvalidInput
 
-META_TYPES = ("Bold", "Italic", "Mono", "Underline", "Strike", "Spoiler", "Quote", "Pre")
+metaTypes = ("Bold", "Italic", "Mono", "Underline", "Strike", "Spoiler", "Quote", "Pre")
 
 
 class Metadata:

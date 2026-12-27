@@ -6,7 +6,8 @@
 
 [![Rubkey](https://img.shields.io/badge/Rubkey-GitHub-181717?style=for-the-badge&logo=github)](https://github.com/codetansarian/rubkey)
 [![PyPI](https://img.shields.io/badge/Rubkey-PyPI-3775A9?style=for-the-badge&logo=pypi&logoColor=white)](https://pypi.org/project/rubkey/)
-
+[![Examples](https://img.shields.io/badge/Examples-GitHub-181717?style=for-the-badge&logo=github)](https://github.com/codetansarian/rubika-bot-examples)
+[![Python](https://img.shields.io/badge/Python-3.8+-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 
 A fast, modular and fully asynchronous python library for the Rubika Bot API.
 
@@ -23,8 +24,6 @@ A fast, modular and fully asynchronous python library for the Rubika Bot API.
 ```bash
 pip install rubkey
 ```
-
-Requirements: python 3.8+ and aiohttp.
 
 ## Quick start
 
@@ -45,7 +44,8 @@ bot.run()
 When the bot starts you will see:
 
 ```
-Documentation : https://github.com/codetansarian/rubkey
+Documentation & Source Code:
+https://github.com/codetansarian/rubkey
 Please wait...
 RubKey bot run...
 ```
@@ -68,3 +68,6 @@ All guides live inside the `docs` folder:
 | docs/webhook.md | webhook mode with update_bot_endpoints |
 
 Examples live inside the `examples` folder.
+More examples are available in the examples repository:
+
+https://github.com/codetansarian/rubika-bot-examples

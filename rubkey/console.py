@@ -44,7 +44,8 @@ def gray(text):
 
 
 def docs_line(url):
-    write(f"Documentation : {url}")
+    write("Documentation & Source Code:")
+    write(url)
 
 
 def please_wait():
